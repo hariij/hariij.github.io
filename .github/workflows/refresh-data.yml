@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Rebuild data.json
         env:
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}     # optional; without it the channel page is read instead
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}     # needed: YouTube's public feeds and channel page fail from GitHub's servers
         run: python3 tools/refresh.py
       - name: Commit if changed
         run: |
@@ -25,5 +25,5 @@ jobs:
           git add data.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh live facts"
-          git pull --rebase --quiet origin main
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME"
           git push

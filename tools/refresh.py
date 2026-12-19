@@ -4,10 +4,10 @@
     python3 tools/refresh.py            (run from the site folder)
 
 What it reads:
-  YouTube playlist feeds (no key needed): the #TiffinPsychology plates, the Paavam AI episodes, the latest uploads
+  The #TiffinPsychology plates, the Paavam AI episodes, the latest uploads and the channel's subscriber and video counts:
+  the YouTube Data API if YT_API_KEY is set (the reliable way, free), otherwise YouTube's public feeds and channel page
+  (these often fail from GitHub's servers: the feeds answer 503 and the channel page no longer shows the counts)
   Medium's feed: the latest essays
-  The channel's subscriber and video counts: the YouTube Data API if YT_API_KEY is set (the reliable way, free),
-  otherwise the public channel page (works today, but YouTube can change that page at any time)
 
 If a source fails, the last good value in data.json is kept and the failure is listed under "problems".
 On the real site a scheduled GitHub Action runs this once a day and commits data.json; nobody has to remember.
@@ -21,6 +21,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +53,27 @@ def yt_feed(url):
     return out
 
 
+def yt_api(path, **params):
+    q = urllib.parse.urlencode(dict(params, key=os.environ['YT_API_KEY']))
+    return json.loads(get(f'https://www.googleapis.com/youtube/v3/{path}?{q}'))
+
+
+def yt_videos(playlist):
+    # With YT_API_KEY the YouTube Data API lists the videos (YouTube's public feeds often answer 503 to GitHub's servers);
+    # without it, the public feed is read as before. Both give the same fields.
+    if not os.environ.get('YT_API_KEY'):
+        if playlist.startswith('UU'):
+            return yt_feed('https://www.youtube.com/feeds/videos.xml?channel_id=UC' + playlist[2:])
+        return yt_feed('https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlist)
+    items = yt_api('playlistItems', part='snippet,contentDetails', maxResults=50, playlistId=playlist)['items']
+    items = [i for i in items if i['contentDetails'].get('videoPublishedAt')]   # skip private or deleted videos
+    ids = [i['contentDetails']['videoId'] for i in items]
+    views = {v['id']: int(v['statistics'].get('viewCount', 0))
+             for v in (yt_api('videos', part='statistics', id=','.join(ids))['items'] if ids else [])}
+    return [{'id': i['contentDetails']['videoId'], 'title': i['snippet']['title'], 'published': i['contentDetails']['videoPublishedAt'][:10],
+             'views': views.get(i['contentDetails']['videoId'], 0)} for i in items]
+
+
 def main():
     old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     data = dict(old)
@@ -66,7 +88,7 @@ def main():
     def tiffin():
         plates = []
         trailer = None
-        for v in yt_feed('https://www.youtube.com/feeds/videos.xml?playlist_id=' + PLAYLISTS['tiffin']):
+        for v in yt_videos(PLAYLISTS['tiffin']):
             m = re.search(r'தட்டு\s*(\d+)', v['title'])
             head = re.split(r'\s*\|\s*', v['title'])[0].strip()
             if m:
@@ -78,7 +100,7 @@ def main():
 
     def paavam():
         eps = []
-        for v in yt_feed('https://www.youtube.com/feeds/videos.xml?playlist_id=' + PLAYLISTS['paavam']):
+        for v in yt_videos(PLAYLISTS['paavam']):
             m = re.search(r'Ep\.?\s*(\d+)', v['title'])
             if m:
                 eps.append({'n': int(m.group(1)), 'id': v['id'], 'title': re.split(r'\s*\|\s*', v['title'])[0].strip(), 'published': v['published']})
@@ -86,7 +108,7 @@ def main():
         return {'episodes': eps}
 
     def latest():
-        return yt_feed('https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNEL)[:8]
+        return yt_videos('UU' + CHANNEL[2:])[:8]   # the channel's uploads, newest first
 
     def medium():
         out = []
