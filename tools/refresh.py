@@ -68,10 +68,19 @@ def yt_videos(playlist):
     items = yt_api('playlistItems', part='snippet,contentDetails', maxResults=50, playlistId=playlist)['items']
     items = [i for i in items if i['contentDetails'].get('videoPublishedAt')]   # skip private or deleted videos
     ids = [i['contentDetails']['videoId'] for i in items]
-    views = {v['id']: int(v['statistics'].get('viewCount', 0))
-             for v in (yt_api('videos', part='statistics', id=','.join(ids))['items'] if ids else [])}
+    stats = {v['id']: v for v in (yt_api('videos', part='statistics,contentDetails', id=','.join(ids))['items'] if ids else [])}
     return [{'id': i['contentDetails']['videoId'], 'title': i['snippet']['title'], 'published': i['contentDetails']['videoPublishedAt'][:10],
-             'views': views.get(i['contentDetails']['videoId'], 0)} for i in items]
+             'views': int(stats.get(i['contentDetails']['videoId'], {}).get('statistics', {}).get('viewCount', 0)),
+             'duration': clock(stats.get(i['contentDetails']['videoId'], {}).get('contentDetails', {}).get('duration', ''))} for i in items]
+
+
+def clock(iso):
+    # PT2M57S -> 2:57, PT1H2M3S -> 1:02:03
+    m = re.fullmatch(r'P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', iso or '')
+    if not iso or not m:
+        return ''
+    h, mi, se = (int(x or 0) for x in m.groups())
+    return f'{h}:{mi:02d}:{se:02d}' if h else f'{mi}:{se:02d}'
 
 
 def main():
@@ -103,7 +112,7 @@ def main():
         for v in yt_videos(PLAYLISTS['paavam']):
             m = re.search(r'Ep\.?\s*(\d+)', v['title'])
             if m:
-                eps.append({'n': int(m.group(1)), 'id': v['id'], 'title': re.split(r'\s*\|\s*', v['title'])[0].strip(), 'published': v['published']})
+                eps.append({'n': int(m.group(1)), 'id': v['id'], 'title': re.split(r'\s*\|\s*', v['title'])[0].strip(), 'published': v['published'], 'duration': v.get('duration', '')})
         eps.sort(key=lambda p: p['n'])
         return {'episodes': eps}
 
