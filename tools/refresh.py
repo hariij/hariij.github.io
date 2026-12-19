@@ -19,6 +19,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,8 +32,16 @@ MEDIUM = 'https://haripravin.medium.com/feed'
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36', 'Accept-Language': 'en'}
 
 
-def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode('utf-8', 'replace')
+def get(url, tries=3):
+    # YouTube's feeds and pages now and then answer 404, 429 or 5xx for a moment, so try again before giving up
+    for n in range(1, tries + 1):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode('utf-8', 'replace')
+        except (urllib.error.URLError, TimeoutError) as ex:
+            code = getattr(ex, 'code', None)
+            if n == tries or (code is not None and code not in (404, 408, 429) and code < 500):
+                raise
+            time.sleep(10 * n)
 
 
 def yt_feed(url):
@@ -117,7 +127,11 @@ def main():
           f"{len(data.get('medium', []))} essays, channel {data.get('channel')}")
     for p in problems:
         print('  PROBLEM', p)
-    return 1 if problems else 0
+        if os.environ.get('GITHUB_ACTIONS'):
+            print(f'::warning title=Live facts source kept its last good value::{p}')
+    # One source failing is not a failed refresh: the others are fresh and the failed one keeps its last good value
+    # (listed under "problems" in data.json). Fail the job only when every source failed, so nothing new was read.
+    return 1 if len(problems) == 5 else 0
 
 
 if __name__ == '__main__':
