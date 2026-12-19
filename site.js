@@ -238,6 +238,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 /* ---------- world 1: level select ---------- */
 const LOCAL_THUMBS = new Set(PLATES.map(p => p[0]));
 const thumb = id => LOCAL_THUMBS.has(id) ? `assets/thumbs/${id}.jpg` : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+/* ---------- world 2: the latest two Paavam AI episodes; data.json (tools/refresh.py) moves them on as new ones come out ---------- */
+let PAAVAM = [['zasPGtjEBGc', 1, '2:57'], ['WRzYeSeW7aA', 2, '2:57']];   // [video id, episode number, duration]
+const PV_THUMBS = new Set(['zasPGtjEBGc', 'WRzYeSeW7aA']);
+function renderPaavam() {
+  const latest = PAAVAM.slice(-2), last = latest[latest.length - 1];
+  $('.pv-eps').innerHTML = latest.map(e => `<button class="plate" data-v="${e[0]}" data-t="பாவம் AI · Ep. ${e[1]}"><figure><img src="${PV_THUMBS.has(e[0]) ? `assets/thumbs/${e[0]}.jpg` : `https://i.ytimg.com/vi/${e[0]}/mqdefault.jpg`}" alt="" loading="lazy"><span class="playdot">${I.play}</span></figure><span class="meta"><span>Ep. ${e[1]}${e === last ? ' · new' : ''}</span><small>${e[2]}</small></span></button>`).join('');
+}
+
 function renderRounds() {
   let nextFound = false;
   $('#rounds').innerHTML = ROUNDS.map(r => {
@@ -318,7 +326,7 @@ $('#dice').addEventListener('click', () => {
   let k = 0; const iv = setInterval(() => { face(1 + Math.floor(Math.random() * 6)); if (++k > 6) { clearInterval(iv); pick(); } }, 90);
 });
 function pick() {
-  const pool = [...PLATES.map((p, i) => [p[0], `தட்டு ${i + 1} · ${p[2]}`, 'plate']), ...TRACKS.map(t => [t[0], t[1], 'song']), ['zasPGtjEBGc', 'பாவம் AI · Ep. 1', 'paavam'], ['WRzYeSeW7aA', 'பாவம் AI · Ep. 2', 'paavam']];
+  const pool = [...PLATES.map((p, i) => [p[0], `தட்டு ${i + 1} · ${p[2]}`, 'plate']), ...TRACKS.map(t => [t[0], t[1], 'song']), ...PAAVAM.map(e => [e[0], `பாவம் AI · Ep. ${e[1]}`, 'paavam'])];
   const c = pool[Math.floor(Math.random() * pool.length)];
   $('#heroSay').textContent = 'A lucky pick. Enjoy!'; tell('A lucky pick. Enjoy!');
   setTimeout(() => { rolling = false; openVideo(c[0], c[1], c[2]); }, 350);
@@ -406,7 +414,12 @@ fetch('data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d
     PLATES = next; renderRounds();
     $('#tiffinChip').textContent = `Series · ${d.tiffin.plates.length} of ${d.tiffin.total} plates out`;
   }
-  if (d.paavam && d.paavam.episodes.length) $('#paavamChip').textContent = `New series · ${d.paavam.episodes.length} episodes`;
+  if (d.paavam && d.paavam.episodes.length) {
+    const dur = Object.fromEntries(PAAVAM.map(e => [e[0], e[2]]));
+    PAAVAM = d.paavam.episodes.filter(e => /^[\w-]{11}$/.test(e.id)).map(e => [e.id, e.n, e.duration || dur[e.id] || '']);
+    renderPaavam();
+    $('#paavamChip').textContent = `New series · ${d.paavam.episodes.length} episodes`;
+  }
   if (d.medium && d.medium.length) {
     const [f, ...rest] = d.medium, local = l => { const i = ['c018ae560b7b', 'c8dea27310a8', 'a9a4cb02ed26', '392692e8a90e', '79bc76a43703', '0fd45c07fc89'].findIndex(x => l.endsWith(x)); return i < 0 ? null : `assets/medium/m${i + 1}.jpg`; };
     $('.scrolls').innerHTML = `<a class="feat card rv in" href="${f.link}" target="_blank" rel="noopener" data-q="scroll"><img src="${local(f.link) || f.image}" alt="" loading="lazy"><div class="tx"><div class="meta-row pixel"><span>Latest</span><span>${f.date}</span><span>${f.minutes} min read</span></div><h3>${f.title}</h3><p>${f.blurb}</p></div></a>
