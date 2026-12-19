@@ -109,52 +109,52 @@
  },
  "latest": [
   {
+   "id": "surlJUlzR9s",
+   "title": "கணக்கு ஒரு மொழி | Maths is a Language | National Mathematics Day Song | Hari Pravin",
+   "published": "2026-12-18",
+   "views": 5
+  },
+  {
+   "id": "GgwsYOCMk5g",
+   "title": "அய்யோ, வடை போச்சே! | #டிபன்சைக்காலஜி #TiffinPsychology",
+   "published": "2026-12-17",
+   "views": 1091
+  },
+  {
+   "id": "Ia9IqsD0HeY",
+   "title": "ஒரே வடை; சாம்பாரிலா, ரசத்திலா, தயிரிலா? | #டிபன்சைக்காலஜி #TiffinPsychology · தட்டு 12",
+   "published": "2026-12-17",
+   "views": 324
+  },
+  {
    "id": "lQv_CwAR884",
    "title": "நினைச்சபடி நடக்கலைன்னா, ஏன் எல்லாமே வீணா போச்சுன்னு, உடனே முடிவு பண்ணிடறோம்? | #டிபன்சைக்காலஜி",
    "published": "2026-12-15",
-   "views": 28
+   "views": 1224
   },
   {
    "id": "O87ueJ2mmzE",
    "title": "திட்டம் போடும் மாவும், சரிகையாய் விழும் ரவா தோசையும் | #டிபன்சைக்காலஜி #TiffinPsychology · தட்டு 11",
    "published": "2026-12-09",
-   "views": 165
+   "views": 171
   },
   {
    "id": "rtsGzBLOYak",
    "title": "நம்ம குறை, யாருக்காவது தெரிஞ்சுடுமோன்னு, ஏன் இவ்வளவு பயப்படறோம்? | #டிபன்சைக்காலஜி #TiffinPsychology",
    "published": "2026-12-08",
-   "views": 1059
+   "views": 1062
   },
   {
    "id": "lTU6dgNV3bo",
    "title": "அப்பா \"சும்மா தான்\"னா என்ன அர்த்தம்? AI-க்கு தெரியுமா? | பாவம் AI - Ep. 3",
    "published": "2026-12-08",
-   "views": 103
+   "views": 115
   },
   {
    "id": "4ySrYVlxQeQ",
    "title": "அப்பா \"சும்மா தான்\"னா என்ன அர்த்தம்? ChatGPT, Gemini, Claude-க்கு தெரியுமா? | பாவம் AI - Ep. 3",
    "published": "2026-12-08",
-   "views": 142
-  },
-  {
-   "id": "ep0f2ItHDWc",
-   "title": "ஒளிய இடம் தேடும் வெங்காயமும், எதையும் மறைக்காத ஊத்தப்பமும் | #டிபன்சைக்காலஜி · தட்டு 10",
-   "published": "2026-12-04",
-   "views": 352
-  },
-  {
-   "id": "lpEf14HYwN0",
-   "title": "வெளியில மட்டும் எல்லாமே சூப்பர்னு, ஏன் காட்டிக்கறோம்? | #டிபன்சைக்காலஜி #TiffinPsychology",
-   "published": "2026-11-28",
-   "views": 583
-  },
-  {
-   "id": "anRO_MmossM",
-   "title": "வெளியே சிரிக்கும் தோசையும், உள்ளே முணுமுணுக்கும் மசாலாவும் | #டிபன்சைக்காலஜி · தட்டு 9",
-   "published": "2026-11-27",
-   "views": 476
+   "views": 148
   }
  ],
  "medium": [
@@ -244,6 +244,10 @@
   "videos": 75,
   "source": "channel page"
  },
- "updated": "2026-12-15",
- "problems": []
+ "updated": "2026-12-19",
+ "problems": [
+  "tiffin: HTTPError: HTTP Error 503: Service Unavailable",
+  "paavam: HTTPError: HTTP Error 503: Service Unavailable",
+  "channel: ValueError: the channel page no longer shows the counts in the form expected; set YT_API_KEY"
+ ]
 }
