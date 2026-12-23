@@ -7,7 +7,7 @@
     "id": "WYRr4XHEX-k",
     "title": "திறமை இருந்தும் லைஃப் ஏன் சப்புன்னு இருக்கு?",
     "published": "2026-10-14",
-    "views": 2780
+    "views": 2781
    },
    {
     "n": 2,
@@ -21,14 +21,14 @@
     "id": "pOZ0IpJpg5Y",
     "title": "திட்டம் தெளிவாத்தான் இருக்கு. ஏன் ஒண்ணுமே நடக்கல?",
     "published": "2026-10-23",
-    "views": 836
+    "views": 837
    },
    {
     "n": 4,
     "id": "pHGH7Zq62xA",
     "title": "வீட்டுல இருந்தா கிளம்பணும். கிளம்பினா வீடு வேணும்!",
     "published": "2026-10-28",
-    "views": 1470
+    "views": 1471
    },
    {
     "n": 5,
@@ -77,14 +77,14 @@
     "id": "O87ueJ2mmzE",
     "title": "திட்டம் போடும் மாவும், சரிகையாய் விழும் ரவா தோசையும்",
     "published": "2026-12-09",
-    "views": 175
+    "views": 177
    },
    {
     "n": 12,
     "id": "Ia9IqsD0HeY",
     "title": "ஒரே வடை; சாம்பாரிலா, ரசத்திலா, தயிரிலா?",
     "published": "2026-12-17",
-    "views": 354
+    "views": 355
    }
   ],
   "trailer": {
@@ -119,38 +119,45 @@
  },
  "latest": [
   {
+   "id": "9pvt5b1R6OQ",
+   "title": "கணக்கு ஒரு மொழி | Maths is a Language | Mathematics Day Song | Hari Pravin #shorts",
+   "published": "2026-12-22",
+   "views": 17,
+   "duration": "2:59"
+  },
+  {
    "id": "surlJUlzR9s",
    "title": "கணக்கு ஒரு மொழி | Maths is a Language | National Mathematics Day Song | Hari Pravin",
    "published": "2026-12-19",
-   "views": 257,
+   "views": 857,
    "duration": "3:26"
   },
   {
    "id": "GgwsYOCMk5g",
    "title": "அய்யோ, வடை போச்சே! | #டிபன்சைக்காலஜி #TiffinPsychology",
    "published": "2026-12-17",
-   "views": 1290,
+   "views": 1291,
    "duration": "1:28"
   },
   {
    "id": "Ia9IqsD0HeY",
    "title": "ஒரே வடை; சாம்பாரிலா, ரசத்திலா, தயிரிலா? | #டிபன்சைக்காலஜி #TiffinPsychology · தட்டு 12",
    "published": "2026-12-17",
-   "views": 354,
+   "views": 355,
    "duration": "11:26"
   },
   {
    "id": "lQv_CwAR884",
    "title": "நினைச்சபடி நடக்கலைன்னா, ஏன் எல்லாமே வீணா போச்சுன்னு, உடனே முடிவு பண்ணிடறோம்? | #டிபன்சைக்காலஜி",
    "published": "2026-12-15",
-   "views": 1230,
+   "views": 1231,
    "duration": "1:29"
   },
   {
    "id": "O87ueJ2mmzE",
    "title": "திட்டம் போடும் மாவும், சரிகையாய் விழும் ரவா தோசையும் | #டிபன்சைக்காலஜி #TiffinPsychology · தட்டு 11",
    "published": "2026-12-09",
-   "views": 175,
+   "views": 177,
    "duration": "9:52"
   },
   {
@@ -165,13 +172,6 @@
    "title": "அப்பா \"சும்மா தான்\"னா என்ன அர்த்தம்? AI-க்கு தெரியுமா? | பாவம் AI - Ep. 3",
    "published": "2026-12-08",
    "views": 116,
-   "duration": "2:57"
-  },
-  {
-   "id": "4ySrYVlxQeQ",
-   "title": "அப்பா \"சும்மா தான்\"னா என்ன அர்த்தம்? ChatGPT, Gemini, Claude-க்கு தெரியுமா? | பாவம் AI - Ep. 3",
-   "published": "2026-12-08",
-   "views": 152,
    "duration": "2:57"
   }
  ],
@@ -259,9 +259,9 @@
  ],
  "channel": {
   "subscribers": "8.5K",
-  "videos": 79,
+  "videos": 80,
   "source": "YouTube Data API"
  },
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "problems": []
 }
