@@ -63,28 +63,28 @@
     "id": "anRO_MmossM",
     "title": "வெளியே சிரிக்கும் தோசையும், உள்ளே முணுமுணுக்கும் மசாலாவும்",
     "published": "2026-11-27",
-    "views": 482
+    "views": 484
    },
    {
     "n": 10,
     "id": "ep0f2ItHDWc",
     "title": "ஒளிய இடம் தேடும் வெங்காயமும், எதையும் மறைக்காத ஊத்தப்பமும்",
     "published": "2026-12-04",
-    "views": 362
+    "views": 364
    },
    {
     "n": 11,
     "id": "O87ueJ2mmzE",
     "title": "திட்டம் போடும் மாவும், சரிகையாய் விழும் ரவா தோசையும்",
     "published": "2026-12-09",
-    "views": 180
+    "views": 182
    },
    {
     "n": 12,
     "id": "Ia9IqsD0HeY",
     "title": "ஒரே வடை; சாம்பாரிலா, ரசத்திலா, தயிரிலா?",
     "published": "2026-12-17",
-    "views": 381
+    "views": 384
    }
   ],
   "trailer": {
@@ -119,60 +119,60 @@
  },
  "latest": [
   {
+   "id": "TlJvGhbXN2I",
+   "title": "அன்பு ஒரு Constant | Happy New Year 2027 | Tamil Song | Hari Pravin #shorts",
+   "published": "2027-01-01",
+   "views": 4,
+   "duration": "2:59"
+  },
+  {
    "id": "GtVE8FJtgus",
    "title": "போனா போகட்டும்! Bye Bye 2026, Hi Hi 2027 | New Year Song | Hari Pravin #shorts",
    "published": "2026-12-30",
-   "views": 2613,
+   "views": 3853,
    "duration": "1:39"
   },
   {
    "id": "9egIlFHAdSg",
    "title": "போனா போகட்டும்! Bye Bye 2026, Hi Hi 2027 | New Year Party Song | Tamil Song | Hari Pravin",
    "published": "2026-12-30",
-   "views": 79,
+   "views": 234,
    "duration": "2:11"
   },
   {
    "id": "BTOVFg9-M-A",
    "title": "டும் டும் டும்! Biriyani Squad! | பிரியாணி Squad | Funny Tamil Song | Hari Pravin #shorts",
    "published": "2026-12-29",
-   "views": 572,
+   "views": 3576,
    "duration": "2:56"
   },
   {
    "id": "LDxMYKmCclM",
    "title": "டும் டும் டும்! Biriyani Squad! | பிரியாணி Squad | Tamil 3D Animated Song | Hari Pravin",
    "published": "2026-12-29",
-   "views": 339,
+   "views": 563,
    "duration": "3:04"
   },
   {
    "id": "66LUzNYziXg",
    "title": "அன்பு ஒரு Constant | Happy New Year 2027 | Tamil Song | Hari Pravin",
    "published": "2026-12-27",
-   "views": 146,
+   "views": 182,
    "duration": "3:47"
   },
   {
    "id": "n49Ghf4DIFs",
    "title": "சண்டை சண்டை AI சண்டை, போண்டா போண்டா சூடா போண்டா | Tamil Song | Hari Pravin #shorts",
    "published": "2026-12-26",
-   "views": 88,
+   "views": 91,
    "duration": "2:47"
   },
   {
    "id": "1MPCyf7E-gc",
    "title": "சண்டை சண்டை AI சண்டை, போண்டா போண்டா சூடா போண்டா | AI Fight | Tamil Song | Hari Pravin",
    "published": "2026-12-26",
-   "views": 118,
+   "views": 119,
    "duration": "2:47"
-  },
-  {
-   "id": "lHvGzcPGgwo",
-   "title": "Sambar Squad (சாம்பார் Squad) | காய்களின் ஆடிஷன் | Tamil Animated Song | Hari Pravin",
-   "published": "2026-12-25",
-   "views": 320,
-   "duration": "3:06"
   }
  ],
  "medium": [
@@ -259,9 +259,9 @@
  ],
  "channel": {
   "subscribers": "8.6K",
-  "videos": 92,
+  "videos": 93,
   "source": "YouTube Data API"
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "problems": []
 }
